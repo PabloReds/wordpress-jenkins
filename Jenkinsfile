@@ -3,23 +3,28 @@ pipeline {
 
     stages {
 
-        stage('Detener contenedores') {
+        stage('Checkout desde Git') {
             steps {
-                bat 'docker compose down'
+                checkout scm
             }
         }
 
-        stage('Levantar contenedores') {
+        stage('Docker Compose Down') {
             steps {
-                bat 'docker compose up -d'
+                sh 'docker compose down'
             }
         }
 
-        stage('Verificar contenedores') {
+        stage('Docker Compose Up') {
             steps {
-                bat 'docker ps'
+                sh 'docker compose up -d'
             }
         }
 
+        stage('Verificar') {
+            steps {
+                sh 'docker ps'
+            }
+        }
     }
 }
